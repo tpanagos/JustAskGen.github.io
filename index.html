@@ -32,9 +32,30 @@
         <a href="#why">Why private</a>
         <a href="#waiting-list">Waiting list</a>
         <a href="#contact">Get started</a>
+        <button type="button" class="nav-login" id="login-open" aria-haspopup="dialog" aria-expanded="false">Login</button>
       </nav>
     </div>
   </header>
+
+  <div id="login-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title" aria-hidden="true">
+    <div class="modal-backdrop" id="login-backdrop"></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="login-close" aria-label="Close">×</button>
+      <h2 id="login-title" class="modal-title">Login</h2>
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" name="email" required placeholder="you@example.com" class="form-input" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" required class="form-input" autocomplete="current-password">
+        </div>
+        <p id="login-error" class="login-error" aria-live="polite" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+      </form>
+    </div>
+  </div>
 
   <main>
     <section class="hero">
@@ -159,6 +180,51 @@
       messageEl.hidden = false;
       submitBtn.disabled = false;
     });
+
+    (function () {
+      var modal = document.getElementById('login-modal');
+      var openBtn = document.getElementById('login-open');
+      var closeBtn = document.getElementById('login-close');
+      var backdrop = document.getElementById('login-backdrop');
+      var form = document.getElementById('login-form');
+      var errorEl = document.getElementById('login-error');
+
+      function openModal() {
+        errorEl.hidden = true;
+        errorEl.textContent = '';
+        modal.classList.add('modal--open');
+        modal.setAttribute('aria-hidden', 'false');
+        openBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('modal--open');
+        modal.setAttribute('aria-hidden', 'true');
+        openBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        openBtn.focus();
+      }
+
+      openBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal();
+      });
+      closeBtn.addEventListener('click', closeModal);
+      backdrop.addEventListener('click', closeModal);
+
+      modal.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        errorEl.hidden = false;
+        errorEl.textContent = '401 username does not exist.';
+        errorEl.className = 'login-error';
+      });
+    })();
   </script>
 </body>
 </html>
